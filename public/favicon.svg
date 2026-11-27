@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="skylineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#002b49" />
+      <stop offset="100%" stop-color="#006699" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00a8cc" />
+      <stop offset="100%" stop-color="#2a75d3" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#skylineGrad)" />
+  <!-- Architectural / Engineering Motif -->
+  <path d="M16 48 L16 28 L28 16 L40 16 L40 48" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.3" />
+  <!-- Prominent S Logo -->
+  <path d="M42 22 C42 17.5 37.5 16 32 16 C25 16 22 19.5 22 24 C22 31 42 29 42 38 C42 43.5 37.5 48 32 48 C24 48 21 42.5 21 38" fill="none" stroke="url(#accentGrad)" stroke-width="4.5" stroke-linecap="round" />
+  <circle cx="42" cy="22" r="2" fill="#38bdf8" />
+</svg>
