@@ -39,11 +39,6 @@ const ROUTE_SEO: Record<string, PageSEOConfig> = {
     description:
       'Contact Safranova Solutions in Melapalayam, Tirunelveli. Email admin@safranovasolutions.com or call +91 63858 14018 for BIM, MEP, CAD, IT services, and course enquiries.',
   },
-  '/contact-us': {
-    title: 'Contact Us | Safranova Solutions (safranovasolutions)',
-    description:
-      'Contact Safranova Solutions in Melapalayam, Tirunelveli. Email admin@safranovasolutions.com or call +91 63858 14018 for BIM, MEP, CAD, IT services, and course enquiries.',
-  },
   '/privacy-policy': {
     title: 'Privacy Policy | Safranova Solutions',
     description:
@@ -67,26 +62,43 @@ function updateMetaTag(selector: string, attribute: 'name' | 'property', key: st
 }
 
 /**
- * Updates document title, meta description, Open Graph, Twitter, and canonical link
- * per route so search engine crawlers index each page distinctly.
+ * Updates document title, meta description, robots directive, Open Graph,
+ * Twitter Card metadata, and canonical link per route.
  */
 export const RouteSEO: React.FC = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const normalizedPath = pathname === '/contact-us' ? '/contact' : pathname;
-    const config = ROUTE_SEO[pathname] || ROUTE_SEO['/'];
+    const trimmed = pathname.length > 1 ? pathname.replace(/\/+$/, '') : '/';
+    const normalizedPath = trimmed === '/contact-us' ? '/contact' : trimmed;
+    const isKnownRoute = Boolean(ROUTE_SEO[normalizedPath]);
+    const config = ROUTE_SEO[normalizedPath] || ROUTE_SEO['/'];
     const canonicalUrl = `${BASE_URL}${normalizedPath === '/' ? '/' : normalizedPath}`;
 
     document.title = config.title;
+
+    updateMetaTag(
+      'meta[name="robots"]',
+      'name',
+      'robots',
+      isKnownRoute
+        ? 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
+        : 'noindex, follow'
+    );
+    updateMetaTag(
+      'meta[name="googlebot"]',
+      'name',
+      'googlebot',
+      isKnownRoute ? 'index, follow' : 'noindex, follow'
+    );
 
     updateMetaTag('meta[name="description"]', 'name', 'description', config.description);
     updateMetaTag('meta[property="og:title"]', 'property', 'og:title', config.title);
     updateMetaTag('meta[property="og:description"]', 'property', 'og:description', config.description);
     updateMetaTag('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
-    updateMetaTag('meta[property="twitter:title"]', 'property', 'twitter:title', config.title);
-    updateMetaTag('meta[property="twitter:description"]', 'property', 'twitter:description', config.description);
-    updateMetaTag('meta[property="twitter:url"]', 'property', 'twitter:url', canonicalUrl);
+    updateMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', config.title);
+    updateMetaTag('meta[name="twitter:description"]', 'name', 'twitter:description', config.description);
+    updateMetaTag('meta[name="twitter:url"]', 'name', 'twitter:url', canonicalUrl);
 
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!canonical) {
@@ -94,7 +106,7 @@ export const RouteSEO: React.FC = () => {
       canonical.setAttribute('rel', 'canonical');
       document.head.appendChild(canonical);
     }
-    canonical.setAttribute('href', canonicalUrl);
+    canonical.setAttribute('href', isKnownRoute ? canonicalUrl : `${BASE_URL}/`);
   }, [pathname]);
 
   return null;
